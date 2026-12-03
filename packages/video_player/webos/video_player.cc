@@ -239,6 +239,7 @@ void VideoPlayer::OnStateChanged(int state) {
   switch (state) {
     case WebOSPlayer::LOADED:
       reload_ = false;
+      PushMediaId();
       if (request_play_) {
         player_.play();
       }
@@ -390,6 +391,20 @@ void VideoPlayer::OnError(int64_t errorCode,const std::string& errorText) {
 
   // To release this
   plugin_->OnVideoPlayerError(texture_id_);
+}
+
+// Tells Dart which platform pipeline this player now owns. Fired on every (re)load, because a reload
+// creates a new pipeline with a new id, and per-stream audio control (mute) is addressed by that id.
+void VideoPlayer::PushMediaId() {
+  std::string media_id = player_.getMediaId();
+  if (media_id.empty()) {
+    return;
+  }
+  flutter::EncodableMap result = {{flutter::EncodableValue("event"),
+                                   flutter::EncodableValue("mediaId")},
+                                  {flutter::EncodableValue("mediaId"),
+                                   flutter::EncodableValue(media_id)}};
+  PushEvent(flutter::EncodableValue(result));
 }
 
 void VideoPlayer::PushBufferingEnd() {

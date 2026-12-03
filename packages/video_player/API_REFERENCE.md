@@ -29,7 +29,7 @@ This plugin provides the webOS platform implementation of `video_player`. Users 
 | `pause()` | Yes | |
 | `seekTo(Duration position)` | Yes | |
 | `setLooping(bool looping)` | Yes | |
-| `setVolume(double volume)` | No | Surfaces a Dart exception with code `unsupported`. Use system-wide volume controls instead |
+| `setVolume(double volume)` | Partial (Horizon fork) | `0.0` mutes this stream and `1.0` restores it, through the platform media server; any other value throws `unsupported`. See README, "Muting (Horizon patch)" |
 | `setPlaybackSpeed(double speed)` | Yes | |
 | `setClosedCaptionFile(Future<ClosedCaptionFile>?)` | Yes | |
 | `position` getter | Yes | |

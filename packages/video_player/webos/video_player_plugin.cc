@@ -379,12 +379,15 @@ std::optional<FlutterError> VideoPlayerPlugin::SetLooping(
   return flutterErrorInternal("Invalid argument", "Player not found.");
 }
 
+// NDL (the C media API this plugin links) has no volume or mute call. The Dart side handles
+// setVolume itself (lib/src/stream_audio.dart: umediaserver setAudioMute, addressed by the mediaId this
+// plugin reports in its "mediaId" event), so this native entry point is not reached by that path.
 std::optional<FlutterError> VideoPlayerPlugin::SetVolume(
     const VolumeMessage &msg) {
   LogDebug(TAG) << "SetVolume(" << msg.texture_id() << "," << msg.volume() << ")";
   return flutterErrorInternal(
       "unsupported",
-      "Per-stream volume control is not supported on this platform.");
+      "NDL has no per-stream volume call; use the Dart setVolume path (mute only).");
 }
 
 std::optional<FlutterError> VideoPlayerPlugin::SetPlaybackSpeed(
