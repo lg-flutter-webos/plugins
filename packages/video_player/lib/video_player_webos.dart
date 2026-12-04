@@ -2,8 +2,12 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
+import 'package:webos_service_bridge/webos_service_bridge.dart';
 import 'src/messages.g.dart';
 import 'src/hole.dart';
+import 'src/stream_audio.dart';
+
+export 'src/stream_audio.dart' show LunaCall, StreamAudio;
 
 /////////////////////////////////////////////////////////////////////
 ////                        Widget                               ////
@@ -143,6 +147,12 @@ class _VideoWidgetState extends State<_VideoWidget> {
 //                        VideoPlayer                              //
 /////////////////////////////////////////////////////////////////////
 class VideoPlayerWebOs extends VideoPlayerPlatform {
+  VideoPlayerWebOs({LunaCall? luna})
+      : _audio = StreamAudio(luna ??
+            ((uri, payload) => WebOSServiceBridge.callOneReply(uri, payload: payload)));
+
+  /// Per-stream mute (see [StreamAudio]); setVolume goes here, not to NDL which has no volume call.
+  final StreamAudio _audio;
   final WebOsVideoPlayerApi _api = WebOsVideoPlayerApi();
   final _lifeCycleObserver = _LifeCycleObserver();
 
@@ -175,6 +185,7 @@ class VideoPlayerWebOs extends VideoPlayerPlatform {
   }
 
   void _dispose(int textureId) async {
+    _audio.forget(textureId);
     _widgetStates.remove(textureId);
 
     if (_windowIds.containsKey(textureId)) {
@@ -271,12 +282,8 @@ class VideoPlayerWebOs extends VideoPlayerPlatform {
   }
 
   @override
-  Future<void> setVolume(int textureId, double volume) {
-    return _api.setVolume(VolumeMessage(
-      textureId: textureId,
-      volume: volume,
-    ));
-  }
+  Future<void> setVolume(int textureId, double volume) =>
+      _audio.setVolume(textureId, volume);
 
   @override
   Future<void> setPlaybackSpeed(int textureId, double speed) {
@@ -344,6 +351,10 @@ class VideoPlayerWebOs extends VideoPlayerPlatform {
           );
 
         // webOS Custom Events
+        case 'mediaId':
+          _audio.onMediaId(textureId, map['mediaId'] as String);
+          return VideoEvent(eventType: VideoEventType.unknown);
+
         case 'onError':
           _dispose(textureId);
           return VideoEvent(eventType: VideoEventType.unknown);
