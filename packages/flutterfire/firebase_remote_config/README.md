@@ -15,9 +15,17 @@ Add both `firebase_remote_config` and `firebase_remote_config_webos` as dependen
 ```yaml
 dependencies:
   firebase_core: ^3.0.0
-  firebase_core_webos: ^1.0.0
+  firebase_core_webos:
+    git:
+      url: https://github.com/lg-flutter-webos/plugins.git
+      path: packages/flutterfire/firebase_core
+      ref: main
   firebase_remote_config: ^5.5.0
-  firebase_remote_config_webos: ^1.0.0
+  firebase_remote_config_webos:
+    git:
+      url: https://github.com/lg-flutter-webos/plugins.git
+      path: packages/flutterfire/firebase_remote_config
+      ref: main
 ```
 
 Then import the upstream package:

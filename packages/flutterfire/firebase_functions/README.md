@@ -15,9 +15,17 @@ Add both `cloud_functions` and `firebase_functions_webos` as dependencies in you
 ```yaml
 dependencies:
   firebase_core: ^3.0.0
-  firebase_core_webos: ^1.0.0
+  firebase_core_webos:
+    git:
+      url: https://github.com/lg-flutter-webos/plugins.git
+      path: packages/flutterfire/firebase_core
+      ref: main
   cloud_functions: ^5.6.2
-  firebase_functions_webos: ^1.0.0
+  firebase_functions_webos:
+    git:
+      url: https://github.com/lg-flutter-webos/plugins.git
+      path: packages/flutterfire/firebase_functions
+      ref: main
 ```
 
 Then import the upstream package:

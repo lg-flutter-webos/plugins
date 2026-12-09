@@ -15,9 +15,17 @@ Add both `firebase_storage` and `firebase_storage_webos` as dependencies in your
 ```yaml
 dependencies:
   firebase_core: ^3.0.0
-  firebase_core_webos: ^1.0.0
+  firebase_core_webos:
+    git:
+      url: https://github.com/lg-flutter-webos/plugins.git
+      path: packages/flutterfire/firebase_core
+      ref: main
   firebase_storage: ^12.4.10
-  firebase_storage_webos: ^1.0.0
+  firebase_storage_webos:
+    git:
+      url: https://github.com/lg-flutter-webos/plugins.git
+      path: packages/flutterfire/firebase_storage
+      ref: main
 ```
 
 Then import the upstream package:

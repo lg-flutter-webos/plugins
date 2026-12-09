@@ -17,7 +17,11 @@ as dependencies in your `pubspec.yaml` file.
 ```yaml
 dependencies:
   audioplayers: ^6.4.0
-  audioplayers_soloud: ^1.0.0
+  audioplayers_soloud:
+    git:
+      url: https://github.com/lg-flutter-webos/plugins.git
+      path: packages/audioplayers_soloud
+      ref: main
 ```
 
 **Import:**
