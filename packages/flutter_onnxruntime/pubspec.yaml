@@ -1,0 +1,34 @@
+name: flutter_onnxruntime_webos
+description: >
+  webOS platform support for flutter_onnxruntime. Runs ONNX inference using
+  the system-resident /usr/lib/libonnxruntime.so.1 (v1.15.0) — no bundling
+  required. Implements the full FlutterOnnxruntimePlatform interface:
+  session lifecycle, tensor management, and inference.
+  Self-contained: the Dart API layer is vendored into this package so no
+  external flutter_onnxruntime dependency is needed.
+version: 1.0.0
+homepage: https://github.com/lg-flutter-webos/plugins
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.0.0
+  plugin_platform_interface: ^2.0.2
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    implements: flutter_onnxruntime
+    platforms:
+      webos:
+        dartPluginClass: FlutterOnnxruntimeWebOSPlugin
+        pluginClass: FlutterOnnxruntimeWebosPlugin
+        supportedNdk: ">=12.1.0"

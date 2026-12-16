@@ -88,6 +88,9 @@ class _FirebaseRemoteConfigHostApiCodec extends StandardMessageCodec {
     } else if (value is PigeonRemoteConfigValue) {
       buffer.putUint8(129);
       writeValue(buffer, value.encode());
+    } else if (value is dynamic) {
+      buffer.putUint8(130);
+      writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
     }
@@ -98,8 +101,10 @@ class _FirebaseRemoteConfigHostApiCodec extends StandardMessageCodec {
     switch (type) {
       case 128: 
         return PigeonRemoteConfigSettings.decode(readValue(buffer)!);
-      case 129:
+      case 129: 
         return PigeonRemoteConfigValue.decode(readValue(buffer)!);
+      case 130: 
+        return dynamic.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }

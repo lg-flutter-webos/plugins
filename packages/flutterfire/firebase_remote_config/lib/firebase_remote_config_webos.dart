@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_remote_config_platform_interface/firebase_remote_config_platform_interface.dart';
+import 'package:flutter/services.dart';
 
 import 'messages.g.dart';
 
@@ -61,6 +62,10 @@ class FirebaseRemoteConfigWebos extends FirebaseRemoteConfigPlatform {
   RemoteConfigFetchStatus _lastFetchStatus =
       RemoteConfigFetchStatus.noFetchYet;
 
+    static const EventChannel _eventChannelConfigUpdated =
+      EventChannel('plugins.flutter.io/firebase_remote_config_updated');
+    Stream<RemoteConfigUpdate>? _onConfigUpdatedStream;
+
   @override
   FirebaseRemoteConfigPlatform delegateFor({required FirebaseApp app}) {
     return FirebaseRemoteConfigWebos(app: app);
@@ -88,7 +93,7 @@ Future<void> _refreshCache() async {
 
   rawValues.forEach((key, value) {
     if (key != null && value is PigeonRemoteConfigValue) {
-      _values[key!] = _fromPigeonValue(value);
+      _values[key] = _fromPigeonValue(value);
     }
   });
 
@@ -248,6 +253,14 @@ Future<void> setConfigSettings(
 
   @override
   Stream<RemoteConfigUpdate> get onConfigUpdated {
-    return const Stream.empty();
+    _onConfigUpdatedStream ??=
+        _eventChannelConfigUpdated.receiveBroadcastStream(<String, dynamic>{
+      'appName': app.name,
+    }).map((dynamic event) {
+      final updatedKeys = Set<String>.from(event as List<Object?>);
+      return RemoteConfigUpdate(updatedKeys);
+    });
+
+    return _onConfigUpdatedStream!;
   }
 }

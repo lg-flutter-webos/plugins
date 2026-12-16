@@ -1,0 +1,7 @@
+# Dart / Flutter generated
+.dart_tool/
+.packages
+pubspec.lock
+
+# Build output
+build/

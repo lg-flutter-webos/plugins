@@ -265,6 +265,35 @@ void FirebaseCoreHostApi::SetUp(
   flutter::BinaryMessenger* binary_messenger,
   FirebaseCoreHostApi* api) {
   {
+    BasicMessageChannel<> channel(binary_messenger, "dev.flutter.pigeon.firebase_core_webos.FirebaseCoreHostApi.setDataDirectory", &GetCodec());
+    if (api != nullptr) {
+      channel.SetMessageHandler([api](const EncodableValue& message, const flutter::MessageReply<EncodableValue>& reply) {
+        try {
+          const auto& args = std::get<EncodableList>(message);
+          const auto& encodable_data_directory_arg = args.at(0);
+          if (encodable_data_directory_arg.IsNull()) {
+            reply(WrapError("data_directory_arg unexpectedly null."));
+            return;
+          }
+          const auto& data_directory_arg = std::get<std::string>(encodable_data_directory_arg);
+          api->SetDataDirectory(data_directory_arg, [reply](std::optional<FlutterError>&& output) {
+            if (output.has_value()) {
+              reply(WrapError(output.value()));
+              return;
+            }
+            EncodableList wrapped;
+            wrapped.push_back(EncodableValue());
+            reply(EncodableValue(std::move(wrapped)));
+          });
+        } catch (const std::exception& exception) {
+          reply(WrapError(exception.what()));
+        }
+      });
+    } else {
+      channel.SetMessageHandler(nullptr);
+    }
+  }
+  {
     BasicMessageChannel<> channel(binary_messenger, "dev.flutter.pigeon.firebase_core_webos.FirebaseCoreHostApi.initializeApp", &GetCodec());
     if (api != nullptr) {
       channel.SetMessageHandler([api](const EncodableValue& message, const flutter::MessageReply<EncodableValue>& reply) {

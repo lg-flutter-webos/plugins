@@ -1,0 +1,21 @@
+name: ffmpeg_kit_webos_example
+description: Example app for ffmpeg_kit_webos plugin — TV-friendly QA validation dashboard.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffmpeg_kit_webos:
+    path: ../
+  audioplayers: ^6.4.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/test.wav
+    - assets/index.mp4

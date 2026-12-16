@@ -21,6 +21,10 @@ class FirebaseCoreWebosPlugin : public flutter::Plugin,
   FirebaseCoreWebosPlugin(const FirebaseCoreWebosPlugin&) = delete;
   FirebaseCoreWebosPlugin& operator=(const FirebaseCoreWebosPlugin&) = delete;
 
+  void SetDataDirectory(
+      const std::string& data_directory,
+      std::function<void(std::optional<FlutterError>)> result) override;
+
   void InitializeApp(
       const std::string& app_name,
       const FirebaseOptionsPigeon& options,

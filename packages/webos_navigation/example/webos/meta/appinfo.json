@@ -1,0 +1,23 @@
+{
+    "id": "com.flutter.app.webos-navigation-example",
+    "version": "1.0.0",
+    "vendor": "LG Electronics",
+    "type": "native",
+    "main": "webos_navigation_example",
+    "title": "Flutter webos_navigation_example app",
+    "icon": "icon.png",
+    "iconColor": "#ffffff",
+    "largeIcon": "icon.png",
+    "handlesRelaunch": true,
+    "visible": true,
+    "defaultWindowType": "card",
+    "trustLevel": "default",
+    "locationHint":"none",
+    "noSplashOnLaunch":true,
+    "spinnerOnLaunch": false,
+    "transparent":false,
+    "uiRevision":2,
+    "disableBackHistoryAPI": true,
+    "requiredACG": [
+    ]
+}

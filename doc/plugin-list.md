@@ -24,9 +24,10 @@
 | 17  | [**webos_display**](../packages/webos_display/)                | A Flutter plugin for webOS that provides display information (rotation degree, panel bounds, visibility, orientation change events). |
 | 18  | [**webos_image_texture**](../packages/webos_image_texture/)              | A Flutter widget for displaying images on webOS using GPU texture rendering, with support for animated formats. |
 | 19  | [**webos_lint**](../packages/webos_lint/)                          | Custom lint rules for webOS Flutter apps. Helps enforce webOS-specific coding standards and best practices. |
-| 20  | [**webos_service_bridge**](../packages/webos_service_bridge/)              | Provides a bridge interface to luna-service2, enabling Flutter apps to call and subscribe to webOS Luna services. |
-| 21  | [**firebase_auth_webos**](../packages/flutterfire/firebase_auth/)         | webOS implementation of the firebase_auth plugin. Provides Firebase Authentication support for Flutter apps on webOS. |
-| 22  | [**firebase_core_webos**](../packages/flutterfire/firebase_core/)         | webOS implementation of the firebase_core plugin. Required for using any Firebase service in Flutter apps on webOS. |
-| 23  | [**firebase_functions_webos**](../packages/flutterfire/firebase_functions/) | webOS implementation of the firebase_functions plugin. Enables calling Firebase Cloud Functions from Flutter apps on webOS. |
-| 24  | [**firebase_remote_config_webos**](../packages/flutterfire/firebase_remote_config/) | webOS implementation of the firebase_remote_config plugin. Allows Flutter apps to fetch and apply remote configuration values from Firebase. |
-| 25  | [**firebase_storage_webos**](../packages/flutterfire/firebase_storage/)   | webOS implementation of the firebase_storage plugin. Provides access to Firebase Cloud Storage for uploading and downloading files on webOS. |
+| 20  | [**webos_navigation**](../packages/webos_navigation/)              | A Flutter plugin for webOS that supports the Back button policy: shows the system exit popup from the app's first screen. |
+| 21  | [**webos_service_bridge**](../packages/webos_service_bridge/)              | Provides a bridge interface to luna-service2, enabling Flutter apps to call and subscribe to webOS Luna services. |
+| 22  | [**firebase_auth_webos**](../packages/flutterfire/firebase_auth/)         | webOS implementation of the firebase_auth plugin. Provides Firebase Authentication support for Flutter apps on webOS. |
+| 23  | [**firebase_core_webos**](../packages/flutterfire/firebase_core/)         | webOS implementation of the firebase_core plugin. Required for using any Firebase service in Flutter apps on webOS. |
+| 24  | [**firebase_functions_webos**](../packages/flutterfire/firebase_functions/) | webOS implementation of the firebase_functions plugin. Enables calling Firebase Cloud Functions from Flutter apps on webOS. |
+| 25  | [**firebase_remote_config_webos**](../packages/flutterfire/firebase_remote_config/) | webOS implementation of the firebase_remote_config plugin. Allows Flutter apps to fetch and apply remote configuration values from Firebase. |
+| 26  | [**firebase_storage_webos**](../packages/flutterfire/firebase_storage/)   | webOS implementation of the firebase_storage plugin. Provides access to Firebase Cloud Storage for uploading and downloading files on webOS. |

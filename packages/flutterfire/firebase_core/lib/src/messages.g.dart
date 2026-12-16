@@ -134,8 +134,28 @@ class FirebaseCoreHostApi {
 
   static const MessageCodec<Object?> pigeonChannelCodec = _FirebaseCoreHostApiCodec();
 
-  /// Initialize (or return an existing) Firebase app.
-  /// Returns the app descriptor so Dart can confirm options round-trip.
+  Future<void> setDataDirectory(String dataDirectory) async {
+    const String __pigeon_channelName = 'dev.flutter.pigeon.firebase_core_webos.FirebaseCoreHostApi.setDataDirectory';
+    final BasicMessageChannel<Object?> __pigeon_channel = BasicMessageChannel<Object?>(
+      __pigeon_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: __pigeon_binaryMessenger,
+    );
+    final List<Object?>? __pigeon_replyList =
+        await __pigeon_channel.send(<Object?>[dataDirectory]) as List<Object?>?;
+    if (__pigeon_replyList == null) {
+      throw _createConnectionError(__pigeon_channelName);
+    } else if (__pigeon_replyList.length > 1) {
+      throw PlatformException(
+        code: __pigeon_replyList[0]! as String,
+        message: __pigeon_replyList[1] as String?,
+        details: __pigeon_replyList[2],
+      );
+    } else {
+      return;
+    }
+  }
+
   Future<FirebaseAppPigeon> initializeApp(String appName, FirebaseOptionsPigeon options) async {
     const String __pigeon_channelName = 'dev.flutter.pigeon.firebase_core_webos.FirebaseCoreHostApi.initializeApp';
     final BasicMessageChannel<Object?> __pigeon_channel = BasicMessageChannel<Object?>(
@@ -163,8 +183,6 @@ class FirebaseCoreHostApi {
     }
   }
 
-  /// Return an already-initialized app by name.
-  /// Throws if the app does not exist.
   Future<FirebaseAppPigeon> getApp(String appName) async {
     const String __pigeon_channelName = 'dev.flutter.pigeon.firebase_core_webos.FirebaseCoreHostApi.getApp';
     final BasicMessageChannel<Object?> __pigeon_channel = BasicMessageChannel<Object?>(
@@ -192,7 +210,6 @@ class FirebaseCoreHostApi {
     }
   }
 
-  /// Delete (destroy) a named app.
   Future<void> deleteApp(String appName) async {
     const String __pigeon_channelName = 'dev.flutter.pigeon.firebase_core_webos.FirebaseCoreHostApi.deleteApp';
     final BasicMessageChannel<Object?> __pigeon_channel = BasicMessageChannel<Object?>(

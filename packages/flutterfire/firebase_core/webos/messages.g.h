@@ -179,18 +179,16 @@ class FirebaseCoreHostApi {
   FirebaseCoreHostApi(const FirebaseCoreHostApi&) = delete;
   FirebaseCoreHostApi& operator=(const FirebaseCoreHostApi&) = delete;
   virtual ~FirebaseCoreHostApi() {}
-  // Initialize (or return an existing) Firebase app.
-  // Returns the app descriptor so Dart can confirm options round-trip.
+  virtual void SetDataDirectory(
+    const std::string& data_directory,
+    std::function<void(std::optional<FlutterError> reply)> result) = 0;
   virtual void InitializeApp(
     const std::string& app_name,
     const FirebaseOptionsPigeon& options,
     std::function<void(ErrorOr<FirebaseAppPigeon> reply)> result) = 0;
-  // Return an already-initialized app by name.
-  // Throws if the app does not exist.
   virtual void GetApp(
     const std::string& app_name,
     std::function<void(ErrorOr<FirebaseAppPigeon> reply)> result) = 0;
-  // Delete (destroy) a named app.
   virtual void DeleteApp(
     const std::string& app_name,
     std::function<void(std::optional<FlutterError> reply)> result) = 0;

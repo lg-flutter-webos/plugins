@@ -15,7 +15,7 @@ dependencies:
   cupertino_icons: ^1.0.2
   signature: ^5.3.0
   material_symbols_icons: ^4.39.3
-  google_fonts: ^4.0.3
+  google_fonts: ^6.0.0
   chalkdart: ^3.0.4
 
 dev_dependencies:

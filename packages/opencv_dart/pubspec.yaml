@@ -1,0 +1,31 @@
+name: opencv_dart_webos
+description: >
+  webOS platform support for dartcv4 / opencv_dart.
+  Compiles libdartcv.so from vendored dartcv4 2.3.1 C++ sources, links it
+  against the OpenCV 4.9 shared libraries already present on webOS TVs, and
+  loads it with RTLD_GLOBAL so all dartcv4 Dart APIs work without modification.
+  Call initOpenCvDartWebos() in main() before runApp() and before any cv.* API.
+version: 1.0.0
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dartcv4: ">=2.3.1 <3.0.0"
+  ffi: ^2.1.4
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    platforms:
+      webos:
+        dartPluginClass: OpenCvDartWebosPlugin
+        pluginClass: OpenCvDartWebosPluginRegistrar
+        supportedNdk: ">=11.4.0"

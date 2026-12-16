@@ -47,6 +47,9 @@ class FirebaseAppPigeon {
 @HostApi()
 abstract class FirebaseCoreHostApi {
   @async
+  void setDataDirectory(String dataDirectory);
+
+  @async
   FirebaseAppPigeon initializeApp(
       String appName, FirebaseOptionsPigeon options);
 

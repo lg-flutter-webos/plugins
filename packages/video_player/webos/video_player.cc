@@ -58,6 +58,7 @@ VideoPlayer::~VideoPlayer() {
     g_source_destroy(dispose_timeout_source_);
     dispose_timeout_source_ = nullptr;
   }
+  disposed_cb_ = nullptr;
   Unload();
 }
 

@@ -2,11 +2,13 @@
 
 The webOS implementation of [`firebase_remote_config`](https://pub.dev/packages/firebase_remote_config).
 
+> **Important**: This plugin requires a dedicated webOS NDK and firmware image (EPK), which are only available to authorized partners.
+>
+> **Beta**: This plugin relies on the [Firebase C++ SDK for desktop platforms](https://firebase.google.com/docs/cpp/setup?platform=android#libraries-desktop), which Google currently provides as a beta feature.
+
 ## Supported platforms
 
-This plugin is supported on webOS 26 media or above.
-
-> **Beta**: This plugin relies on the [Firebase C++ SDK for desktop platforms](https://firebase.google.com/docs/cpp/setup?platform=android#libraries-desktop), which Google currently provides as a beta feature.
+This plugin is supported on webOS 26 media or above (requires webOS NDK 11.4.0 or above). Operation on webOS 27 media with webOS NDK 12.0.0 is not guaranteed.
 
 ## Usage
 
@@ -44,7 +46,14 @@ For a complete example app, see the [`example`](example/) directory.
 
 See [API_REFERENCE.md](API_REFERENCE.md) for webOS-specific API details.
 
+## Real-time config updates
+
+`onConfigUpdated` is supported via polling (every 30 seconds). It emits a `RemoteConfigUpdate` with the changed keys. Note that the plugin does not auto-activate; call `fetchAndActivate()` or `activate()` in your handler to apply changes.
+
 ## Limitations
 
-- `onConfigUpdated` returns an empty stream (real-time config updates not supported). Use `fetchAndActivate()` to poll for new values.
 - `setCustomSignals()` is a no-op in the current implementation.
+
+## Notes
+
+- `firebase_remote_config` 1.0.0 does not build with flutter-webos 3.38.10 (webOS NDK 11.2.0). For that release, see [Using an earlier flutter-webos version](../../../README.md#using-an-earlier-flutter-webos-version).

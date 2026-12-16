@@ -12,10 +12,16 @@ import 'package:flutter/services.dart';
 import 'package:chalkdart/chalk.dart';
 
 class _Logger {
-  static const logging = true; // set to false for release
+  static const logging = false; // set to false for release
   static const hookLogging = false; // set to false for release
   static void log(String message) {
     debugPrint(message);
+  }
+
+  /// Always printed, regardless of [logging]: for failures the app developer
+  /// needs to see.
+  static void warn(String message) {
+    debugPrint('custom_mouse_cursor: $message');
   }
 }
 
@@ -1979,7 +1985,8 @@ class _CustomMouseCursorPlatformInterface {
     final platformVersion = await _getMethodChannel()
         .invokeMethod<String>(_getMethod(getPlatformVersionMethod))
         .timeout(const Duration(seconds: 1), onTimeout: () {
-      _Logger.log('timeout');
+      _Logger.warn(
+          'getPlatformVersion timed out after 1s (no response from the embedder)');
       return null;
     });
     return platformVersion!;
@@ -2002,7 +2009,7 @@ class _CustomMouseCursorPlatformInterface {
       'hotX': hotX,
       'hotY': hotY,
     }).timeout(const Duration(seconds: 1), onTimeout: () {
-      _Logger.log("timeout");
+      _Logger.warn('createCustomCursor timed out after 1s (cursor $name)');
       return null;
     });
     assert(cursorName == name);
@@ -2010,20 +2017,24 @@ class _CustomMouseCursorPlatformInterface {
   }
 
   static Future<void> deleteCursor(String name) async {
-    _Logger.log('delete $name');
+    if (_Logger.logging) {
+      _Logger.log('delete $name');
+    }
     await _getMethodChannel()
         .invokeMethod(_getMethod(deleteCursorMethod), {"name": name}).timeout(
             const Duration(seconds: 1), onTimeout: () {
-      _Logger.log("timeout");
+      _Logger.warn('deleteCustomCursor timed out after 1s (cursor $name)');
     });
   }
 
   static Future<void> setSystemCursor(String name) async {
-    _Logger.log('set $name');
+    if (_Logger.logging) {
+      _Logger.log('set $name');
+    }
     await _getMethodChannel()
         .invokeMethod(_getMethod(setCursorMethod), {"name": name}).timeout(
             const Duration(seconds: 1), onTimeout: () {
-      _Logger.log("timeout");
+      _Logger.warn('setCustomCursor timed out after 1s (cursor $name)');
     });
   }
 

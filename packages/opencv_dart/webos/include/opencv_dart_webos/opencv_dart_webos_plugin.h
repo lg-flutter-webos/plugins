@@ -1,0 +1,26 @@
+// SPDX-FileCopyrightText: Copyright 2024 LG Electronics Inc.
+// SPDX-License-Identifier: Apache-2.0
+
+#ifndef FLUTTER_PLUGIN_OPENCV_DART_WEBOS_PLUGIN_H_
+#define FLUTTER_PLUGIN_OPENCV_DART_WEBOS_PLUGIN_H_
+
+#include <flutter/plugin_registrar.h>
+
+#ifdef FLUTTER_PLUGIN_IMPL
+#define FLUTTER_PLUGIN_EXPORT __attribute__((visibility("default")))
+#else
+#define FLUTTER_PLUGIN_EXPORT
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+FLUTTER_PLUGIN_EXPORT void OpencvDartWebosPluginRegisterWithRegistrar(
+    FlutterDesktopPluginRegistrarRef registrar);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif  // FLUTTER_PLUGIN_OPENCV_DART_WEBOS_PLUGIN_H_

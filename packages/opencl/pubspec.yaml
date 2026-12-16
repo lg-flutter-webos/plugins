@@ -1,0 +1,29 @@
+name: opencl_webos
+description: >
+  OpenCL compute plugin for webOS TV.
+  Exposes platform discovery, context creation, program compilation, kernel
+  execution, and buffer I/O through the Mali GPU OpenCL driver already
+  present on-device at /usr/lib/libOpenCL.so.1 + /usr/lib/libmali.so.
+  No external packages, no Luna services, no firmware changes required.
+version: 1.0.0
+homepage: https://github.com/lg-flutter-webos/plugins
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    platforms:
+      webos:
+        pluginClass: OpenclWebosPlugin
+        supportedNdk: ">=11.4.0"

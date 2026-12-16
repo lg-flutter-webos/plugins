@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright 2024 LG Electronics Inc.
+# SPDX-License-Identifier: Apache-2.0
+name: opencv_dart_webos_example
+description: >
+  webOS TV validation dashboard for opencv_dart_webos.
+  Runs 48 tests across 9 OpenCV modules and displays PASS/FAIL results
+  on a TV-friendly Material 3 dark-theme UI.
+publish_to: none
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  opencv_dart_webos:
+    path: ../
+
+dependency_overrides:
+  # flutter-webos SDK pins meta 1.17.0; dartcv4 2.3.x requires meta ^1.19.0.
+  # meta 1.19.0 is annotation-only — backward compatible — safe to override.
+  # Consumers of opencv_dart_webos must add this override until the
+  # flutter-webos SDK updates its meta pin.
+  meta: any
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,13 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # prefer_const_constructors: info only — not an error in example apps
+    prefer_const_constructors: ignore
+    prefer_const_literals_to_create_immutables: ignore
+    unnecessary_cast: ignore
+    unnecessary_import: ignore
+    unused_import: ignore
+    deprecated_member_use: ignore
+  exclude:
+    - build/**

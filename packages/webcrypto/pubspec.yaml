@@ -1,0 +1,34 @@
+name: webcrypto_webos
+description: >
+  webOS platform support for the webcrypto package.
+  Compiles BoringSSL from source and bundles libwebcrypto.so with the app,
+  enabling AES-CBC/CTR/GCM, HMAC, HKDF, PBKDF2, ECDSA, ECDH,
+  SHA-1/256/384/512, and fillRandomBytes on webOS TV targets.
+version: 1.0.0
+homepage: https://github.com/lg-flutter-webos/plugins
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # https://pub.dev/packages/webcrypto
+  webcrypto: 0.6.1
+  ffi: ^2.0.0
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    # webcrypto is not a federated plugin — no "implements:" key needed.
+    # dartPluginClass pre-loads libwebcrypto.so via dlopen(RTLD_GLOBAL).
+    platforms:
+      webos:
+        dartPluginClass: WebcryptoWebosPlugin
+        pluginClass: WebcryptoWebosPlugin
+        supportedNdk: ">=11.4.0"

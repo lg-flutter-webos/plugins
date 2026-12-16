@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright 2024 LG Electronics Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+name: webcrypto_webos_example
+description: >
+  Example app demonstrating the webcrypto_webos Flutter plugin on webOS TV.
+  Exercises AES-CBC/GCM/CTR, ECDSA, ECDH,
+  HMAC, HKDF, PBKDF2, SHA digests, and fillRandomBytes.
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webcrypto_webos:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0

@@ -1,0 +1,12 @@
+analyzer:
+  exclude:
+    - build/**
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    - prefer_single_quotes
+    - require_trailing_commas
+    # avoid_print intentionally disabled in the example:
+    # the example uses print() for on-device diagnostics since it has
+    # no dependency on webos_logger.

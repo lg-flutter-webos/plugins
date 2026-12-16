@@ -1,0 +1,32 @@
+name: flutter_tflite_webos
+description: >
+  webOS platform support for tflite_flutter. Ships the full TFLite Dart API
+  (Interpreter, Tensor, IsolateInterpreter, delegates) with a webOS-aware
+  library loader. Call initTfliteWebos() in main() before runApp().
+  Loads /usr/lib/libtensorflowlite.so directly — no CMakeLists changes needed.
+version: 1.0.0
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.0.1
+  plugin_platform_interface: ^2.0.2
+  quiver: ^3.0.0
+  path: ^1.6.2
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    platforms:
+      webos:
+        dartPluginClass: TfliteFlutterWebOSPlugin
+        pluginClass: FlutterTfliteWebosPlugin
+        supportedNdk: ">=11.4.0"

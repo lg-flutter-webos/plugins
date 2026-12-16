@@ -1,0 +1,9 @@
+add.tflite
+  Minimal test model without trained weights: float32 [1,8,8,3] -> [1,8,8,3], f(x) = 3x
+  Source: https://github.com/tensorflow/tensorflow/raw/master/tensorflow/lite/testdata/add.bin
+
+synthetic_classifier_v2.tflite
+  Test model with randomly initialized weights, not trained on any dataset:
+  uint8 [1,224,224,3] -> uint8 [1,1001]
+  It only validates the uint8 inference path and cannot classify real images.
+  To regenerate (TensorFlow 2.17.0): python3 gen_synthetic_v2.py

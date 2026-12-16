@@ -6,6 +6,9 @@
 #include <flutter/plugin_registrar.h>
 #include <firebase/app.h>
 #include <cstring>
+#include <cstdlib>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 namespace firebase_core_webos {
 
@@ -40,6 +43,49 @@ FirebaseAppPigeon FirebaseCoreWebosPlugin::AppToPigeon(firebase::App* app) {
 
     FirebaseAppPigeon result(app->name(), pigeon_opts);
     return result;
+}
+
+
+// ---------------------------------------------------------------------------
+// SetDataDirectory — redirect the Firebase C++ SDK's app data directory to a
+// writable location (e.g. the path from path_provider_webos). Must be called
+// before the first firebase::App::Create() so that every Firebase product
+// (Firestore, Remote Config, etc.) resolves its on-disk storage to this path.
+//
+// The C++ SDK's AppDataDir() on Linux checks XDG_DATA_HOME first, then falls
+// back to HOME/.local/share. Setting both here redirects all Firebase file I/O
+// to the given directory. This is required in sandboxed/JAIL environments where
+// the default location is not writable.
+// ---------------------------------------------------------------------------
+void FirebaseCoreWebosPlugin::SetDataDirectory(
+    const std::string& data_directory,
+    std::function<void(std::optional<FlutterError>)> result) {
+    if (data_directory.empty()) {
+        result(FlutterError("INVALID_ARGUMENT", "dataDirectory cannot be empty",
+                            flutter::EncodableValue()));
+        return;
+    }
+
+    // Redirect the SDK's data-directory resolution (process-wide).
+    setenv("XDG_DATA_HOME", data_directory.c_str(), 1);
+    setenv("HOME", data_directory.c_str(), 1);
+
+    // Ensure the directory exists; the SDK will create its own subdirectories.
+    struct stat st;
+    if (stat(data_directory.c_str(), &st) != 0) {
+        // Create the path recursively.
+        std::string path;
+        for (size_t i = 0; i < data_directory.size(); ++i) {
+            path += data_directory[i];
+            if (data_directory[i] == '/' || i == data_directory.size() - 1) {
+                if (!path.empty() && stat(path.c_str(), &st) != 0) {
+                    mkdir(path.c_str(), 0700);
+                }
+            }
+        }
+    }
+
+    result(std::nullopt);
 }
 
 

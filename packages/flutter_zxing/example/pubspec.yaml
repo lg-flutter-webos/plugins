@@ -1,0 +1,22 @@
+name: flutter_zxing_webos_example
+description: Demonstrates how to use the flutter_zxing_webos plugin on webOS.
+publish_to: "none"
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_zxing_webos:
+    path: ../
+  image: ^4.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

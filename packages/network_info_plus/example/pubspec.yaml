@@ -1,0 +1,17 @@
+name: network_info_plus_webos_example
+description: Demonstrates how to use the network_info_plus_webos plugin.
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.3.0'
+
+dependencies:
+  network_info_plus: ^8.2.1
+  network_info_plus_webos:
+    path: ../
+  flutter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

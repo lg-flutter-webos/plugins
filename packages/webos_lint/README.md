@@ -9,7 +9,11 @@ Custom lint rules for webOS Flutter applications. Built on top of [custom_lint](
 ```yaml
 dev_dependencies:
   custom_lint:
-  webos_lint: ^1.0.0
+  webos_lint:
+    git:
+      url: https://github.com/lg-flutter-webos/plugins.git
+      path: packages/webos_lint
+      ref: main
 ```
 
 2. Add the custom lint plugin to your `analysis_options.yaml`:

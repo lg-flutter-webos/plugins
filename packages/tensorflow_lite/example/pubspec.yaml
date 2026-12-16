@@ -1,0 +1,31 @@
+name: tensorflow_lite_webos_example
+description: >-
+  Full validation suite for tensorflow_lite_webos.
+  Tests all API surface: model loading, tensor metadata, inference
+  correctness, delegate selection, error handling, and lifecycle.
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  tensorflow_lite_webos:
+    path: ..
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Official TFLite test model: float32 [1,8,8,3] → [1,8,8,3], ADD op (f(x)=3x)
+    # Downloaded from: https://github.com/tensorflow/tensorflow/raw/master/tensorflow/lite/testdata/add.bin
+    - assets/add.tflite
+    # Synthetic uint8 classifier: [1,224,224,3] → [1,1001], random weights, no training data
+    # Generated with gen_synthetic_v2.py using TensorFlow 2.17.0
+    - assets/synthetic_classifier_v2.tflite

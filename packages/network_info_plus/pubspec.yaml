@@ -1,0 +1,28 @@
+name: network_info_plus_webos
+description: webOS implementation of the network_info_plus plugin.
+version: 1.0.0
+homepage: https://github.com/lg-flutter-webos/plugins
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.3.0'
+
+dependencies:
+  network_info_plus_platform_interface: ^3.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^2.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      webos:
+        dartPluginClass: NetworkInfoPlusWebOSPlugin
+        pluginClass: NetworkInfoPlusWebosPlugin
+        supportedNdk: ">=11.4.0"

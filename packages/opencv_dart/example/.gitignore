@@ -1,0 +1,22 @@
+# IDE settings
+.idea/
+
+# Dart / Flutter generated
+.dart_tool/
+.packages
+pubspec.lock
+
+# Flutter plugin manifest (regenerated on pub get)
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Build output
+build/
+
+# Flutter-webos build-system generated files
+webos/flutter/ephemeral/
+webos/flutter/generated_plugin_registrant.cc
+webos/flutter/generated_plugin_registrant.dart
+webos/flutter/generated_plugin_registrant.h
+webos/flutter/generated_plugins.cmake
+webos/flutter/main.dart

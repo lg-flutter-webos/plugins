@@ -1,0 +1,32 @@
+name: ffmpeg_kit_webos
+description: >
+  webOS platform support for FFmpeg operations. Provides media metadata
+  inspection, thumbnail/frame extraction, audio extraction, and transcoding
+  via the FFmpeg libraries already present on the TV at /usr/lib/.
+  No bundled libraries required — all FFmpeg runtime libs are system-resident.
+version: 1.0.0
+homepage: https://github.com/lg-flutter-webos/plugins
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.0.2
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      webos:
+        dartPluginClass: FfmpegKitWebosPlugin
+        pluginClass: FfmpegKitWebosPlugin
+        supportedNdk: ">=11.4.0"

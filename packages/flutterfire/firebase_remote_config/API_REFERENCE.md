@@ -11,6 +11,7 @@
 - Config settings (fetch timeout, minimum fetch interval)
 - Value source tracking (remote, default, static)
 - Firebase Remote Config emulator support
+- Real-time config updates via onConfigUpdated (poll-based)
 
 ## Overview
 
@@ -57,12 +58,11 @@ All typed getters are supported:
 | `lastFetchTime` | Yes | |
 | `lastFetchStatus` | Yes | Values: `noFetchYet`, `success`, `failure`, `throttle` |
 | `settings` | Yes | Current fetch timeout and minimum interval |
-| `onConfigUpdated` | No | Returns empty stream (real-time updates not supported) |
+| `onConfigUpdated` | Yes* | *Poll-based; emits RemoteConfigUpdate with changed keys. Does not auto-activate. |
 
 ## webOS-Specific Behavior
 
-- **No real-time updates**: `onConfigUpdated` returns an empty stream.
-  Use `fetchAndActivate()` to poll for new values.
+- **Real-time updates (poll-based)**: `onConfigUpdated` is supported via polling (every 30s). Emits RemoteConfigUpdate with changed keys. Does not auto-activate; call `fetchAndActivate()`/`activate()` to apply.
 - **Custom signals ignored**: `setCustomSignals()` is a no-op in the current implementation.
 - **Value source tracking**: Each retrieved value includes a `ValueSource` indicator
   (`valueRemote`, `valueDefault`, or `valueStatic`) showing where the value came from.

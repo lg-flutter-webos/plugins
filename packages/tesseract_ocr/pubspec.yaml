@@ -1,0 +1,32 @@
+name: tesseract_ocr_webos
+description: >
+  webOS platform support for Tesseract OCR. Invokes /usr/bin/tesseract as a
+  subprocess via fork()+execve() — no in-process TessBaseAPI calls are made.
+  Supports image OCR, region-based OCR, confidence scoring, batch recognition,
+  and language selection. Requires /usr/bin/tesseract and /usr/share/tessdata
+  already present on the TV. liblept.so.5 is used only for region cropping.
+version: 1.0.0
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.0.2
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      webos:
+        dartPluginClass: TesseractOcrWebosPlugin
+        pluginClass: TesseractOcrWebosPlugin
+        supportedNdk: ">=11.4.0"

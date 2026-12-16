@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: Copyright 2024 LG Electronics Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+name: pdfrx_webos
+description: >
+  webOS platform support for PDF viewing. Loads the system-resident
+  /usr/lib/libpdfium.so.1 via dart:ffi — no bundling required.
+  Call initPdfrxWebos() in main() before runApp().
+version: 1.0.0
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: ">=3.7.0 <4.0.0"
+  flutter: ">=3.29.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    platforms:
+      webos:
+        dartPluginClass: PdfrxWebOSPlugin
+        pluginClass: PdfrxWebosPlugin
+        supportedNdk: ">=11.4.0"

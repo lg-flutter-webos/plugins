@@ -343,10 +343,11 @@ void VideoPlayerPlugin::dispose(int64_t texture_id) {
       // verification.
       WebOSPlayer::attachToGMainLoop([](void* data) -> int {
         VideoPlayerPlugin* self = (VideoPlayerPlugin*)data;
-        for (int64_t& texture_id : self->disposed_texture_ids_) {
+        std::vector<int64_t> ids;
+        ids.swap(self->disposed_texture_ids_);
+        for (int64_t texture_id : ids) {
           self->disposed_players_.erase(texture_id);
         }
-        self->disposed_texture_ids_.clear();
         return G_SOURCE_REMOVE;
       }, this, 2000);
     });

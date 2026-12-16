@@ -1,0 +1,23 @@
+name: tesseract_ocr_webos_example
+description: Example app for tesseract_ocr_webos — TV-friendly OCR validation dashboard.
+publish_to: none
+version: 2.0.0
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  tesseract_ocr_webos:
+    path: ../
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/english_paragraph.png
+    - assets/invoice_sample.png
+    - assets/region_demo.png
+    - assets/batch_1.png
+    - assets/batch_2.png

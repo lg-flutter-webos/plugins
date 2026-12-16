@@ -1,0 +1,29 @@
+name: usb_storage_webos
+description: >
+  webOS implementation of USB removable storage enumeration and hotplug
+  monitoring. Enumerates mounted USB volumes, reports filesystem type,
+  capacity statistics, and emits insert/remove events via libudev.
+version: 1.0.0
+repository: https://github.com/lg-flutter-webos/plugins
+publish_to: none
+
+environment:
+  sdk: '>=3.1.0 <4.0.0'
+  flutter: '>=3.13.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    platforms:
+      webos:
+        pluginClass: UsbStorageWebosPlugin
+        supportedNdk: ">=11.4.0"

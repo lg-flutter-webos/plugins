@@ -34,7 +34,7 @@ class MyApp extends StatelessWidget {
         },
       ),
       ImageTexture.network(
-        "https://apng.onevcat.com/assets/elephant.png",
+        "https://upload.wikimedia.org/wikipedia/commons/1/14/Animated_PNG_example_bouncing_beach_ball.png",
       ),
       ImageTexture.network(
         "https://mathiasbynens.be/demo/animated-webp-supported.webp",

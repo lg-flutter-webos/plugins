@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:firebase_core_platform_interface/firebase_core_platform_interface.dart';
+import 'package:path_provider_webos/path_provider_webos.dart';
 import 'firebase_app_webos.dart';
 import 'src/messages.g.dart';
 
@@ -9,11 +10,42 @@ class FirebaseCoreWebos extends FirebasePlatform {
   final FirebaseCoreHostApi _api = FirebaseCoreHostApi();
   final Map<String, FirebaseAppPlatform> _appCache = {};
 
+  /// Runs the data-directory redirect once for the whole process.
+  Future<void>? _dataDirectoryFuture;
+
   static void registerWith() {
     FirebasePlatform.instance = FirebaseCoreWebos();
   }
 
   FirebaseCoreWebos() : super() {}
+
+  /// Redirects the Firebase C++ SDK's on-disk storage to a writable location.
+  ///
+  /// Resolves the app support directory via [PathProviderWebOS] and passes it
+  /// to the native side, which sets `XDG_DATA_HOME`/`HOME` before any
+  /// `firebase::App::Create()` call. Centralizing this in core means every
+  /// Firebase product (Firestore, Remote Config, etc.) inherits a
+  /// JAIL-writable data directory without per-plugin wiring.
+  ///
+  /// The result is cached so concurrent/repeat calls share a single native
+  /// invocation, and it always completes before [initializeApp] proceeds.
+  Future<void> _ensureDataDirectory() {
+    return _dataDirectoryFuture ??= _doEnsureDataDirectory();
+  }
+
+  Future<void> _doEnsureDataDirectory() async {
+    try {
+      final PathProviderWebOS pathProvider = PathProviderWebOS();
+      final String? appSupportPath =
+          await pathProvider.getApplicationSupportPath();
+      if (appSupportPath != null && appSupportPath.isNotEmpty) {
+        await _api.setDataDirectory(appSupportPath);
+      }
+      // Otherwise fall back to the Firebase SDK's default data directory.
+    } catch (_) {
+      // Fall back to the SDK default location if path resolution fails.
+    }
+  }
 
   @override
   Future<FirebaseAppPlatform> initializeApp({
@@ -29,6 +61,10 @@ class FirebaseCoreWebos extends FirebasePlatform {
     if (_appCache.containsKey(appName)) {
       return _appCache[appName]!;
     }
+
+    // Redirect the SDK's data directory to a writable path BEFORE the native
+    // initializeApp triggers firebase::App::Create().
+    await _ensureDataDirectory();
 
     final pigeonOptions = FirebaseOptionsPigeon(
       apiKey: options.apiKey,

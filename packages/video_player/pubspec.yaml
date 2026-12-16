@@ -1,6 +1,6 @@
 name: video_player_webos
 description: Flutter plugin for displaying inline video with other Flutter widgets on Webos
-version: 1.0.0
+version: 1.0.1
 
 environment:
   sdk: '>=3.0.5 <4.0.0'

@@ -1,9 +1,14 @@
 #pragma once
 
+#include <flutter/event_channel.h>
 #include <flutter/plugin_registrar.h>
+#include <condition_variable>
 #include <memory>
 #include <map>
+#include <mutex>
+#include <optional>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "messages.g.h"
@@ -103,6 +108,13 @@ class FirebaseRemoteConfigWebosPlugin : public flutter::Plugin,
   ErrorOr<PigeonRemoteConfigSettings> GetSettings(
       const std::string& app_name) override;
 
+  // Event channel callbacks for onConfigUpdated.
+  std::optional<FlutterError> StartConfigUpdateStream(
+      const flutter::EncodableValue* arguments,
+      std::unique_ptr<flutter::EventSink<flutter::EncodableValue>>&& events);
+  std::optional<FlutterError> StopConfigUpdateStream(
+      const flutter::EncodableValue* arguments);
+
  private:
   // Returns the RemoteConfig singleton for the given app, or nullptr.
   firebase::remote_config::RemoteConfig* GetRemoteConfig(
@@ -121,6 +133,16 @@ class FirebaseRemoteConfigWebosPlugin : public flutter::Plugin,
   void HandleFuture(
       firebase::Future<T> future,
       std::function<void(ErrorOr<T>)> result);
+
+  std::unique_ptr<flutter::EventChannel<flutter::EncodableValue>>
+      on_config_updated_event_channel_;
+  std::unique_ptr<flutter::EventSink<flutter::EncodableValue>>
+      on_config_updated_events_;
+  std::thread on_config_updated_polling_thread_;
+  bool stop_on_config_updated_polling_ = false;
+  std::vector<std::string> last_notified_updated_keys_;
+  std::mutex on_config_updated_mutex_;
+  std::condition_variable on_config_updated_cv_;
 };
 
 }  // namespace firebase_remote_config_webos
