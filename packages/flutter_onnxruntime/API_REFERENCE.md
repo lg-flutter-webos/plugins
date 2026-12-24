@@ -2,7 +2,7 @@
 
 > **Note:** For standard API documentation, see [flutter_onnxruntime on pub.dev](https://pub.dev/documentation/flutter_onnxruntime/latest/).
 > This document covers webOS-specific behavior only.
-> This plugin is supported on webOS 27 MR1 or above.
+> This plugin is supported on webOS 27 media or above (requires webOS NDK 12.1.0 or above).
 
 ## Features
 

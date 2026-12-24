@@ -2,8 +2,6 @@
 
 The webOS implementation of [`cloud_firestore`](https://pub.dev/packages/cloud_firestore).
 
-> **Important**: This plugin requires a dedicated webOS NDK and firmware image (EPK), which are only available to authorized partners.
->
 > **Beta**: This plugin relies on the [Firebase C++ SDK for desktop platforms](https://firebase.google.com/docs/cpp/setup?platform=android#libraries-desktop), which Google currently provides as a beta feature.
 
 ## Supported platforms

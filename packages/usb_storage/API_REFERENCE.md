@@ -1,6 +1,6 @@
 # API Reference — usb_storage_webos
 
-> **Note:** This plugin is supported on webOS 27 or above.
+> **Note:** This plugin is supported on webOS 26 media or above (requires webOS NDK 11.4.0 or above).
 
 ## Features
 
