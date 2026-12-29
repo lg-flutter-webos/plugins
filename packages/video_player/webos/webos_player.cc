@@ -355,6 +355,11 @@ bool WebOSPlayer::load(const std::string& appId,
     payload.insert(object_start + object_header.size(), type);
   }
 
+  {
+    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+    media_id_.clear();  // a new pipeline gets a new id
+  }
+
   LogInfo(TAG) << "url: " << uri;
   LogInfo(TAG) << "payload: " << payload;
 
@@ -521,6 +526,16 @@ void WebOSPlayer::handleEvent(const std::string& event_json) {
   pbnjson::JValue obj = pbnjson::JDomParser::fromString(event_json);
   if (obj.isNull() || !obj.isObject()) {
     return;
+  }
+
+  // Every platform event nests the pipeline's mediaId in its body: {"loadCompleted":{"mediaId":"_x"}}.
+  for (auto kv : obj.children()) {
+    pbnjson::JValue body = kv.second;
+    if (body.isObject() && body["mediaId"].isString()) {
+      std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+      media_id_ = body["mediaId"].asString();
+      break;
+    }
   }
 
   if (!obj["loadCompleted"].isNull()) {
@@ -795,6 +810,11 @@ GSource* WebOSPlayer::attachToGMainLoop(GMainLoopCallback cb, void* data, int64_
   g_source_attach(src,s_main_context_);
   g_source_unref(src);
   return src;
+}
+
+std::string WebOSPlayer::getMediaId() {
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+  return media_id_;
 }
 
 std::string WebOSPlayer::stateToString(int state) {

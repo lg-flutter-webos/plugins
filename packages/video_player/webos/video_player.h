@@ -66,6 +66,7 @@ private:
   bool IsValidWindowId();
   void SetNetworkBuffering();
   void PushBufferingEnd();
+  void PushMediaId();
   void PushDispose(int64_t timeout);
   void PushEvent(const flutter::EncodableValue& value);
   void FlushPendingEvents();

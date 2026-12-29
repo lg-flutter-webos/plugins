@@ -52,6 +52,10 @@ public:
   int getVideoHeight() { return videoH_; }
   std::string stateToString(int state);
 
+  // The platform media server's id for the current pipeline (e.g. "_L3Fi6x8clMx0pI"), taken from the
+  // mediaId every platform event carries. Empty until the first event of a load; changes on each reload.
+  std::string getMediaId();
+
   typedef int (*GMainLoopCallback)(void*);
   static GSource* attachToGMainLoop(GMainLoopCallback cb,void* data,int64_t delayed = 0);
 
@@ -198,6 +202,7 @@ private:
   int64_t buffering_start_;
   int64_t buffering_end_;
   LoadParams loadParams_;
+  std::string media_id_;  // guarded by mutex_
   static GMainContext* s_main_context_;
 
   std::vector<CallbackVariant> callbacks_;
